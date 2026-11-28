@@ -21,8 +21,13 @@ function setStandalone(): boolean {
  * iOS only recomputes it once the page is scrollable and has scrolled, which the first
  * swipe does; this does the same by hand: a page 1px too tall, scrolled down and back.
  * Until then fixed layers near the bottom are cut off by the short area.
+ * Waits a frame first, so it measures the layout iOS settled on rather than one mid-resume.
  */
 function wakeViewport(): void {
+  requestAnimationFrame(wakeIfShort)
+}
+
+function wakeIfShort(): void {
   const probe = document.createElement('div')
   probe.style.cssText = 'position: fixed; visibility: hidden; height: 100lvh'
   document.body.append(probe)
@@ -41,6 +46,15 @@ const app = mount(App, {
   target: document.getElementById('app')!,
 })
 
-if (setStandalone()) wakeViewport()
+if (setStandalone()) {
+  wakeViewport()
+  // after a long idle iOS resumes the app instead of reloading it, and it can come back short too
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) wakeViewport()
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') wakeViewport()
+  })
+}
 
 export default app
