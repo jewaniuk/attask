@@ -1,5 +1,6 @@
 import { closeNotPlanned, createIssue, deleteIssue, fetchBoard, fetchDetail, writePriority, writeStatuses } from './github';
 import { planPriority, planStatus } from './rules';
+import { isInbox } from './types';
 
 async function route(request: Request, env: Env): Promise<Response> {
 	const url = new URL(request.url);
@@ -49,7 +50,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 		// a triaged, open task only: inbox tasks are deleted instead, projects are never dropped from here
 		const number = Number(drop[1]);
 		const item = (await fetchBoard(env.GITHUB_TOKEN)).find((i) => i.number === number);
-		if (!item || !item.open || item.status === 'inbox' || item.isProject) {
+		if (!item || !item.open || isInbox(item) || item.isProject) {
 			return Response.json({ error: 'only open, triaged tasks can be closed as not planned' }, { status: 409 });
 		}
 		await closeNotPlanned(env.GITHUB_TOKEN, number);
@@ -61,7 +62,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 		// only inbox tasks: a task already triaged, or a project, is never deleted from here
 		const number = Number(remove[1]);
 		const item = (await fetchBoard(env.GITHUB_TOKEN)).find((i) => i.number === number);
-		if (!item || item.status !== 'inbox' || item.isProject) {
+		if (!item || !isInbox(item)) {
 			return Response.json({ error: 'only inbox tasks can be deleted' }, { status: 409 });
 		}
 		await deleteIssue(env.GITHUB_TOKEN, number);

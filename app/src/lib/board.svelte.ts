@@ -1,4 +1,4 @@
-import { priorityRank } from "../../../worker/src/types";
+import { isInbox, priorityRank } from "../../../worker/src/types";
 import { closeTaskNotPlanned, deleteTask, fetchBoard, postPriority, postStatus, type BoardItem, type StatusWrite } from "./api";
 
 /** Board state shared by every component. Fill it with `loadBoard`. `busy` is true while a deletion is waiting on the Worker, so the sheet shows a spinner and stays open. */
@@ -123,5 +123,5 @@ export async function dropTask(item: BoardItem): Promise<void> {
 
 /** Open tasks without a project, newest first. */
 export function inboxTasks(items: BoardItem[]): BoardItem[] {
-    return items.filter((i) => i.open && !i.isProject && i.status === "inbox").sort((a, b) => b.number - a.number);
+    return items.filter(isInbox).sort((a, b) => b.number - a.number);
 }

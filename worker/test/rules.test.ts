@@ -30,7 +30,7 @@ const board: BoardItem[] = [
 	item({ number: 11, parent: 1, status: 'doing' }),
 	item({ number: 12, parent: 1, status: 'done', open: false }),
 	item({ number: 13, parent: 2, status: 'backlog' }),
-	item({ number: 20, status: 'inbox' }),
+	item({ number: 20 }),
 ];
 
 const numbers = (p: ReturnType<typeof planStatus>) => (p.ok ? p.writes.map((w) => w.number) : []);
@@ -61,11 +61,14 @@ describe('planStatus', () => {
 	});
 	it('refuses statuses that do not fit the kind', () => {
 		expect(planStatus(board, 'id1', 'next').ok).toBe(false);
-		expect(planStatus(board, 'id1', 'inbox').ok).toBe(false);
 		expect(planStatus(board, 'id10', 'bogus').ok).toBe(false);
 	});
-	it('keeps inbox for items without a parent', () => {
-		expect(planStatus(board, 'id20', 'next').ok).toBe(false);
+	it('refuses every status for a task without a parent', () => {
+		for (const status of ['backlog', 'next', 'doing', 'waiting', 'done']) {
+			expect(planStatus(board, 'id20', status).ok).toBe(false);
+		}
+	});
+	it('no longer knows the inbox status', () => {
 		expect(planStatus(board, 'id10', 'inbox').ok).toBe(false);
 	});
 	it('refuses an unknown item', () => {

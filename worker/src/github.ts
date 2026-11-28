@@ -5,7 +5,6 @@ const PROJECT_ID = 'PVT_kwHOA965uc4BrYgp';
 const STATUS_FIELD_ID = 'PVTSSF_lAHOA965uc4BrYgpzhpre8k';
 // Status option ids, from ~/tasks/CLAUDE.md
 const STATUS_OPTIONS: Record<string, string> = {
-	inbox: 'f75ad846',
 	backlog: '47fc9ee4',
 	next: '98236657',
 	doing: '181b5ff2',
@@ -169,7 +168,7 @@ export async function fetchDetail(token: string, number: number): Promise<ItemDe
 }
 
 /**
- * Creates an issue in `jewaniuk/tasks`. A GitHub rule adds it to the board as `inbox` a few seconds later, so the status is not set here.
+ * Creates an issue in `jewaniuk/tasks`. A GitHub workflow adds it to the board a few seconds later with no Status, which makes it an inbox task.
  *
  * Args:
  * 	token: GitHub token.

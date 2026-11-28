@@ -1,6 +1,7 @@
 <script lang="ts">
     import { fetchDetail, type ItemDetail } from "../lib/api";
     import { board, dropTask, removeTask, select } from "../lib/board.svelte";
+    import { isInbox } from "../../../worker/src/types";
     import Icon from "./Icon.svelte";
     import Spinner from "./Spinner.svelte";
     import StatusMenu from "./StatusMenu.svelte";
@@ -63,11 +64,11 @@
             {:else if confirming}
                 <span class="confirm">
                     are you sure?
-                    <button class="yes" aria-label={item.status === "inbox" ? "delete task for good" : "close task as not planned"} onclick={() => (item.status === "inbox" ? removeTask(item) : dropTask(item))}><Icon name="check" size={1.1} /></button>
+                    <button class="yes" aria-label={isInbox(item) ? "delete task for good" : "close task as not planned"} onclick={() => (isInbox(item) ? removeTask(item) : dropTask(item))}><Icon name="check" size={1.1} /></button>
                     <button aria-label="keep task" onclick={() => (confirming = false)}><Icon name="close" size={1.1} /></button>
                 </span>
             {:else}
-                <button class="trash" aria-label={item.status === "inbox" ? "delete task" : "close task as not planned"} onclick={() => (confirming = true)}><Icon name="trash" size={1.1} /></button>
+                <button class="trash" aria-label={isInbox(item) ? "delete task" : "close task as not planned"} onclick={() => (confirming = true)}><Icon name="trash" size={1.1} /></button>
             {/if}
         </div>
         {#if board.error}<p class="error">{board.error}</p>{/if}

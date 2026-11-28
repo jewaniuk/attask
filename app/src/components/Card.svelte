@@ -2,6 +2,7 @@
     import { board, drag, select, tasksOf } from "../lib/board.svelte";
     import type { BoardItem } from "../lib/api";
     import { projectHref } from "../lib/router.svelte";
+    import { isInbox } from "../../../worker/src/types";
     import Icon from "./Icon.svelte";
     import PriorityMenu from "./PriorityMenu.svelte";
 
@@ -23,7 +24,7 @@
 
 <!-- inbox cards have no parent, so they stay put; compact cards are on Next, which has no columns -->
 <article
-    draggable={item.status !== "inbox" && !compact}
+    draggable={!isInbox(item) && !compact}
     class:dragging={drag.item?.id === item.id}
     ondragstart={onDragStart}
     ondragend={() => (drag.item = null)}
@@ -46,7 +47,7 @@
             <PriorityMenu {item} />
             <span class="chip">{taskCount} open</span>
         {:else}
-            {#if item.status === "inbox"}<span class="chip">#{item.number}</span>{/if}
+            {#if isInbox(item)}<span class="chip">#{item.number}</span>{/if}
             {#if item.kind}<span class="chip">{item.kind}</span>{/if}
             {#if item.effort}<span class="chip">{item.effort}</span>{/if}
             {#if item.due}<span class="chip due"><Icon name="calendar" size={0.9} />{item.due}</span>{/if}
