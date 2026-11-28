@@ -1,4 +1,4 @@
-/* theme: sunset, mirrors the obsidian vault theme (vault.css). fonts are Manrope and Libron */
+/* theme: sunset, mirrors the obsidian vault theme (vault.css). fonts are Manrope, Libron and Fantasque Sans Mono */
 @font-face {
     font-family: "Manrope";
     font-weight: 400;
@@ -28,6 +28,12 @@
     font-weight: 700;
     font-display: swap;
     src: url("./assets/fonts/libron-700.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Fantasque Sans Mono";
+    font-weight: 400;
+    font-display: swap;
+    src: url("./assets/fonts/fantasque-400.woff2") format("woff2");
 }
 
 /* light is the default */
@@ -73,6 +79,7 @@
     --font-ui: "Manrope", -apple-system, BlinkMacSystemFont, system-ui,
         sans-serif;
     --font-text: "Libron", Georgia, serif;
+    --font-mono: "Fantasque Sans Mono", ui-monospace, Menlo, monospace;
 
     color-scheme: light dark;
 }
@@ -204,6 +211,21 @@ h3 {
 
 a {
     color: var(--link);
+}
+
+/* in-line code in titles and issue bodies; the mono font runs large, so it is shrunk a little */
+code {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.92em;
+    padding: 0.05em 0.3em;
+    border-radius: 4px;
+    background: var(--bg-alt);
+}
+/* a code block already has its own box */
+pre code {
+    padding: 0;
+    background: none;
 }
 
 button,

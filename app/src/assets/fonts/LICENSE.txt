@@ -7,7 +7,10 @@ with Reserved Font Name Libron.
 Manrope (manrope-*.woff2)
 Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
 
-Both are licensed under the SIL Open Font License, Version 1.1.
+Fantasque Sans Mono (fantasque-400.woff2)
+Copyright (c) 2013-2017, Jany Belluz (https://github.com/belluzj/fantasque-sans)
+
+All three are licensed under the SIL Open Font License, Version 1.1.
 Full text: https://openfontlicense.org (also in the Libron repository's LICENSE file)
 http://scripts.sil.org/OFL
 

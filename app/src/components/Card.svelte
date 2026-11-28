@@ -5,6 +5,7 @@
     import { isInbox } from "../../../worker/src/types";
     import Icon from "./Icon.svelte";
     import PriorityMenu from "./PriorityMenu.svelte";
+    import Title from "./Title.svelte";
 
     /** A project shows its priority and open task count and links to its page; a task shows kind, effort and due date and opens the detail sheet. The whole card is the link or button. Args: item: the card; compact: a task card showing only its project and due date chips, not draggable. */
     let { item, compact = false }: { item: BoardItem; compact?: boolean } = $props();
@@ -31,9 +32,9 @@
 >
     <div class="top">
         {#if item.isProject}
-            <a class="title" href={projectHref(item.number)} draggable="false">{item.title}</a>
+            <a class="title" href={projectHref(item.number)} draggable="false"><Title title={item.title} /></a>
         {:else}
-            <button class="title" onclick={() => select(item.number)}>{item.title}</button>
+            <button class="title" onclick={() => select(item.number)}><Title title={item.title} /></button>
         {/if}
         {#if item.isProject}
             <a class="issue" href={item.url} target="_blank" rel="noopener" draggable="false" aria-label="open issue #{item.number}"><Icon name="link" size={1} /></a>
@@ -41,7 +42,7 @@
     </div>
     <div class="meta">
         {#if compact}
-            {#if projectTitle}<span class="chip">{projectTitle}</span>{/if}
+            {#if projectTitle}<span class="chip"><Title title={projectTitle} /></span>{/if}
             {#if item.due}<span class="chip due"><Icon name="calendar" size={0.9} />{item.due}</span>{/if}
         {:else if item.isProject}
             <PriorityMenu {item} />

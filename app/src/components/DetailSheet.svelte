@@ -5,6 +5,7 @@
     import Icon from "./Icon.svelte";
     import Spinner from "./Spinner.svelte";
     import StatusMenu from "./StatusMenu.svelte";
+    import Title from "./Title.svelte";
 
     /** Pop-up for the task in `board.selected`: a bottom sheet on a phone, a centred panel on desktop. Shows the status menu (not for an inbox task), the issue body and its comments, fetched when it opens. */
     let dialog: HTMLDialogElement;
@@ -48,7 +49,7 @@
 >
     {#if item}
         <header>
-            <h2>{item.title}</h2>
+            <h2><Title title={item.title} /></h2>
             <button class="close" aria-label="close" disabled={board.busy} onclick={() => select(null)}>×</button>
         </header>
         <div class="controls">

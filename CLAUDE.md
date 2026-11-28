@@ -22,7 +22,7 @@ Local secrets live in `worker/.dev.vars` (git-ignored, copy `.dev.vars.example`)
 
 ## Gate
 
-Run before every PR. All must pass.
+Run before every push. All must pass.
 
 - `cd app && npm run check`
 - `cd app && npx vitest run` (unit tests cover the Next page's pure filters in `src/lib/next.ts`)
@@ -31,7 +31,7 @@ Run before every PR. All must pass.
 
 ## Workflow
 
-Agent mode: branch, implement one checkpoint, open a PR, never push to or commit on `main`, never merge. The user reviews and squash-merges. Follow the PR format in `~/.claude/CLAUDE.md`.
+git mode: main. Commit and push to `main`, which deploys to Pages. When the user asks for a pr instead, branch and follow the PR format in `~/.claude/CLAUDE.md`; never merge.
 
 Work in checkpoints, one PR each. At the end of each, the PR's "needs you" lists what to try on desktop and on the phone, and the user's feedback steers the next one.
 

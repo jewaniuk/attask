@@ -4,6 +4,7 @@
     import DetailSheet from "./components/DetailSheet.svelte";
     import BottomBar from "./components/BottomBar.svelte";
     import Sidebar from "./components/Sidebar.svelte";
+    import Title from "./components/Title.svelte";
     import Category from "./pages/Category.svelte";
     import Inbox from "./pages/Inbox.svelte";
     import Next from "./pages/Next.svelte";
@@ -113,7 +114,7 @@
 
     <main bind:this={main} class:dragging style="transform: translateY({pull * 0.75}px)" ontouchstart={touchStart} ontouchmove={touchMove} ontouchend={touchEnd} ontouchcancel={touchEnd}>
         <div class="pagehead">
-            <h1>{title}</h1>
+            <h1><Title {title} /></h1>
             {#if headProject}<StatusMenu item={headProject} />{/if}
         </div>
         <div class="content">
