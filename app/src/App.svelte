@@ -215,9 +215,10 @@
     main.dragging {
         transition: none;
     }
+    /* in the installed app iOS 26 blurs and fades content just under the status bar, so the bar sits below that zone */
     .pullbar {
         position: fixed;
-        top: env(safe-area-inset-top, 0px);
+        top: calc(env(safe-area-inset-top, 0px) + var(--standalone, 0) * 32px);
         left: 0;
         right: 0;
         z-index: 20;
@@ -256,9 +257,9 @@
         .bottombar {
             display: block;
         }
-        /* keep clear of the status bar in the installed app */
+        /* keep clear of the status bar and the blurred zone under it in the installed app */
         .pagehead {
-            padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.5rem 0.5rem;
+            padding: calc(env(safe-area-inset-top, 0px) + 1.5rem + var(--standalone, 0) * 12px) 1.5rem 0.5rem;
         }
         .pagehead h1 {
             font-size: 1.6em;
